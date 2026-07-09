@@ -1,5 +1,5 @@
 {% set name = "pytest-regtest" %}
-{% set version = "2.6.0" %}
+{% set version = "2.7.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 6fbe24523e0d32d4fbc900ba3596bab061bcfb1db1bb386b878127bf3d8d64df
+  sha256: d2d5599ac7d961952147092d659e1871776dc7916bb190f143140157f5e69c64
 
 build:
   number: 0
