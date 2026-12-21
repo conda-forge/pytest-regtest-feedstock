@@ -1,0 +1,52 @@
+schema_version: 1
+
+context:
+  version: "2.7.0"
+
+package:
+  name: pytest-regtest
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-regtest/pytest_regtest-${{ version }}.tar.gz
+  sha256: d2d5599ac7d961952147092d659e1871776dc7916bb190f143140157f5e69c64
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+  run:
+    - python >=${{ python_min }}
+    - deepdiff >=9.0.0
+    - pytest >7.2
+
+tests:
+  - python:
+      imports:
+        - pytest_regtest
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script: pytest --version --version | grep -F "pytest-regtest-$PKG_VERSION at "
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://gitlab.com/uweschmitt/pytest-regtest
+  repository: https://gitlab.com/uweschmitt/pytest-regtest
+  license: MIT
+  license_file: LICENSE.txt
+  summary: pytest plugin for regression tests
+
+extra:
+  recipe-maintainers:
+    - danieljahn
+    - dbast
